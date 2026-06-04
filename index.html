@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026年政府補助 跨境出海 × 產業轉型 補助方案總覽</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap');
+
+  :root{
+    --amz-navy:#232f3e; --amz-navy-deep:#161e2c;
+    --amz-orange:#ff6100; --amz-orange-hover:#ff7a2e; --amz-orange-light:#fff3eb;
+    --amz-yellow:#ffd814; --amz-teal:#0578ff; --amz-teal-hover:#e8f2ff;
+    --amz-green:#49850f; --amz-green-light:#f2f6e1;
+    --border:#e2e4e7; --bg:#ffffff; --bg-warm:#faf8f5;
+    --bg-card:#ffffff; --bg-section:#f7f7f8;
+    --text-primary:#1a1a2e; --text-secondary:#4a5568; --text-light:#8a919a;
+    --card-shadow:0 2px 8px 0 rgba(22,30,44,.06);
+    --radius-sm:8px; --radius-md:12px; --radius-lg:20px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Amazon Ember','Noto Sans TC','Helvetica Neue','PingFang TC','Microsoft JhengHei',Arial,sans-serif; background: var(--bg-section); color: var(--text-primary); line-height: 1.7; -webkit-font-smoothing:antialiased; }
+
+  /* Top brand bar (navy-deep) with Amazon logo */
+  .topbar { background: var(--amz-navy-deep); padding: .5rem 0; box-shadow: 0 2px 12px rgba(22,30,44,.18); position: sticky; top: 0; z-index: 100; }
+  .topbar-inner { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; min-height: 52px; }
+  .brand-logo { display: flex; align-items: center; padding: .3rem .6rem; border-radius: var(--radius-sm); }
+  .brand-logo img { height: 26px; filter: brightness(0) invert(1); }
+
+  .header {
+    background: linear-gradient(135deg, var(--amz-navy-deep) 0%, var(--amz-navy) 50%, #2c3a4d 100%);
+    color: #fff; padding: 50px 40px 40px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .header::after {
+    content: ''; position: absolute; bottom: -2px; left: 0; width: 100%;
+    height: 40px; background: var(--bg-section);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  .header h1 { font-size: 30px; font-weight: 900; margin-bottom: 10px; letter-spacing: 2px; color: var(--amz-orange); }
+  .header .sub { font-size: 16px; color: rgba(255,255,255,0.8); max-width: 700px; margin: 0 auto; }
+  .header .update { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 8px; }
+
+  .tab-bar {
+    display: flex; justify-content: center; gap: 12px;
+    margin-top: 20px; flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 8px 24px; border-radius: 20px; border: 2px solid rgba(255,255,255,0.3);
+    background: transparent; color: #fff; font-size: 14px; font-weight: 700;
+    cursor: pointer; transition: all 0.3s;
+  }
+  .tab-btn:hover { border-color: var(--amz-orange); color: var(--amz-orange); }
+  .tab-btn.active { background: var(--amz-orange); color: #fff; border-color: var(--amz-orange); box-shadow: 0 3px 12px rgba(255,97,0,.25); }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 30px 20px 60px; }
+
+  .disclaimer {
+    background: var(--amz-orange-light); border: 1px solid var(--amz-orange); border-radius: 10px;
+    padding: 16px 20px; margin-bottom: 30px; font-size: 14px; color: #6b3a00;
+  }
+  .disclaimer strong { color: var(--amz-orange); }
+
+  .dept-section { margin-bottom: 40px; }
+  .dept-title {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 22px; font-weight: 900; color: var(--amz-navy);
+    border-bottom: 3px solid var(--amz-orange); padding-bottom: 10px; margin-bottom: 20px;
+  }
+  .dept-title .icon { font-size: 28px; }
+
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+
+  .card {
+    background: var(--bg-card); border-radius: var(--radius-md); padding: 24px;
+    box-shadow: var(--card-shadow);
+    border-left: 4px solid var(--amz-orange);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(22,30,44,.12); border-color: var(--amz-orange); }
+  .card.type-export { border-left-color: var(--amz-green); }
+  .card.type-transform { border-left-color: var(--amz-teal); }
+  .card.type-both { border-left-color: var(--amz-orange); }
+
+  .card .plan-name { font-size: 17px; font-weight: 700; color: var(--amz-orange); margin-bottom: 8px; }
+  .card .agency { font-size: 13px; color: var(--text-secondary); margin-bottom: 10px; }
+
+  .card .info-row {
+    display: flex; align-items: flex-start; gap: 8px;
+    font-size: 14px; margin-bottom: 6px; color: var(--text-primary);
+  }
+  .card .info-row .label {
+    flex-shrink: 0; background: var(--amz-navy); color: #fff;
+    padding: 1px 8px; border-radius: 4px; font-size: 12px; font-weight: 500;
+  }
+
+  .card .amount {
+    display: inline-block; background: linear-gradient(135deg, var(--amz-orange), var(--amz-orange-hover));
+    color: #fff; padding: 4px 12px; border-radius: 20px;
+    font-size: 14px; font-weight: 700; margin-top: 8px;
+  }
+
+  .card .status-open { color: var(--amz-green); font-weight: 700; }
+  .card .status-closed { color: #b12704; font-weight: 700; }
+  .card .status-tbd { color: #c77600; font-weight: 700; }
+
+  .card .desc {
+    font-size: 13px; color: var(--text-secondary); margin-top: 10px;
+    border-top: 1px dashed var(--border); padding-top: 10px;
+  }
+
+  .card .link-btn {
+    display: inline-block; margin-top: 10px; padding: 6px 14px;
+    background: var(--amz-orange); color: #fff; border-radius: var(--radius-sm);
+    font-size: 12px; font-weight: 700; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .card .link-btn:hover { background: var(--amz-orange-hover); }
+
+  .type-tag {
+    display: inline-block; padding: 2px 10px; border-radius: 10px;
+    font-size: 11px; font-weight: 700; margin-bottom: 8px;
+  }
+  .type-tag.export { background: var(--amz-green-light); color: var(--amz-green); }
+  .type-tag.transform { background: var(--amz-teal-hover); color: var(--amz-teal); }
+  .type-tag.both { background: var(--amz-orange-light); color: var(--amz-orange); }
+
+  .footer {
+    text-align: center; padding: 30px; font-size: 13px; color: rgba(255,255,255,.55);
+    background: var(--amz-navy-deep); margin-top: 20px;
+    border-top: 4px solid var(--amz-green);
+  }
+  .footer a { color: var(--amz-orange); text-decoration: none; }
+  .footer a:hover { color: var(--amz-orange-hover); text-decoration: underline; }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 700px) {
+    .header h1 { font-size: 20px; }
+    .card-grid { grid-template-columns: 1fr; }
+    .container { padding: 20px 12px 40px; }
+    .finder-filter-group { flex-direction: column; gap: 1rem; }
+    .finder-card-head { padding: 1rem; }
+    .finder-card-body { padding: 0 1rem 1rem; }
+  }
+
+  /* ===== Finder Tab Styles ===== */
+  #finderView { max-width: 900px; margin: 0 auto; }
+
+  .finder-panel {
+    background: var(--bg-card); border-radius: var(--radius-md);
+    box-shadow: var(--card-shadow);
+    padding: 2rem; margin-bottom: 2rem;
+    border-top: 4px solid var(--amz-orange);
+  }
+  .finder-panel h2 {
+    font-size: 1.2rem; color: var(--amz-navy); margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .finder-filter-group {
+    display: flex; flex-wrap: wrap; gap: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .finder-item {
+    flex: 1; min-width: 260px;
+    background: var(--bg-section); border-radius: var(--radius-md);
+    padding: 1.25rem; border: 2px solid var(--border);
+    transition: border-color 0.3s;
+  }
+  .finder-item:has(input:checked) { border-color: var(--amz-orange); }
+  .finder-item label.question {
+    display: block; font-size: 1rem; font-weight: 700;
+    color: var(--amz-navy); margin-bottom: 0.8rem;
+  }
+  .finder-radio-group { display: flex; gap: 0.75rem; }
+  .finder-radio-option { flex: 1; position: relative; }
+  .finder-radio-option input[type="radio"] {
+    position: absolute; opacity: 0; width: 0; height: 0;
+  }
+  .finder-radio-option .radio-label {
+    display: flex; align-items: center; justify-content: center;
+    gap: 0.4rem; padding: 0.65rem 1rem; border-radius: var(--radius-sm);
+    border: 2px solid var(--border); background: var(--bg-card);
+    font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    transition: all 0.25s; text-align: center;
+  }
+  .finder-radio-option input[type="radio"]:checked + .radio-label {
+    background: var(--amz-orange); color: #fff;
+    border-color: var(--amz-orange); box-shadow: 0 3px 12px rgba(255,97,0,.25);
+  }
+  .finder-radio-option .radio-label:hover {
+    border-color: var(--amz-orange); background: var(--amz-orange-light);
+  }
+  .finder-radio-option input[type="radio"]:checked + .radio-label:hover {
+    background: var(--amz-orange);
+  }
+
+  .finder-result-count {
+    text-align: center; font-size: 1rem; color: var(--text-secondary);
+    margin-bottom: 1.5rem; padding: 0.75rem;
+    background: var(--bg-card); border-radius: var(--radius-sm);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+  .finder-result-count strong { color: var(--amz-orange); font-size: 1.3rem; }
+
+  .finder-card {
+    background: var(--bg-card); border-radius: var(--radius-md);
+    box-shadow: var(--card-shadow); margin-bottom: 1.25rem;
+    overflow: hidden; border-left: 5px solid var(--amz-orange);
+    transition: all 0.3s; animation: finderFadeIn 0.4s ease;
+  }
+  .finder-card:hover { box-shadow: 0 8px 28px rgba(22,30,44,.12); }
+  @keyframes finderFadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  .finder-card-head {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 1.25rem 1.5rem 0.5rem; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .finder-card-head h3 { font-size: 1.05rem; color: var(--amz-navy); flex: 1; min-width: 200px; }
+  .finder-badges { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .finder-badge {
+    display: inline-block; padding: 0.2rem 0.7rem; border-radius: 12px;
+    font-size: 0.72rem; font-weight: 700; white-space: nowrap;
+  }
+  .finder-badge-agency { background: var(--amz-teal-hover); color: var(--amz-teal); }
+  .finder-badge-amount { background: var(--amz-orange-light); color: var(--amz-orange); }
+  .finder-badge-type-export { background: var(--amz-green-light); color: var(--amz-green); }
+  .finder-badge-type-transform { background: var(--amz-teal-hover); color: var(--amz-teal); }
+
+  .finder-card-body { padding: 0 1.5rem 1rem; }
+  .finder-card-body .finder-desc { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 0.6rem; }
+  .finder-card-body .finder-detail-row {
+    display: flex; gap: 0.5rem; font-size: 0.85rem; margin-bottom: 0.3rem;
+  }
+  .finder-card-body .finder-detail-label {
+    color: var(--text-secondary); font-weight: 600; white-space: nowrap; min-width: 80px;
+  }
+
+  .finder-tag-row { padding: 0.5rem 1.5rem 1rem; display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .finder-tag {
+    font-size: 0.72rem; padding: 0.15rem 0.6rem; border-radius: var(--radius-sm);
+    background: var(--bg-section); color: var(--text-secondary);
+  }
+  .finder-tag.match { background: var(--amz-green-light); color: var(--amz-green); }
+
+  .finder-no-result {
+    text-align: center; padding: 3rem 1rem; color: var(--text-secondary); font-size: 1rem;
+  }
+  .finder-no-result .emoji { font-size: 3rem; margin-bottom: 0.5rem; }
+</style>
+</head>
+<body>
+
+<!-- Top brand bar with Amazon logo -->
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a href="#" class="brand-logo" aria-label="Amazon">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon">
+    </a>
+  </div>
+</nav>
+
+<div class="header">
+  <h1>2026年政府補助<br>跨境出海 × 產業轉型 補助方案總覽</h1>
+  <div class="update">實際內容以各主管機關公告為準</div>
+  <div class="tab-bar">
+    <button class="tab-btn active" data-filter="all">📋 全部方案</button>
+    <button class="tab-btn" data-filter="export">🌐 跨境出海</button>
+    <button class="tab-btn" data-filter="transform">🔧 產業轉型</button>
+    <button class="tab-btn" data-filter="finder">🔍 補助篩選器</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ===== 🆕 最新公告補助方案 ===== -->
+  <div class="dept-section">
+    <div class="dept-title"><span class="icon">🆕</span> 最新公告補助方案</div>
+    <div class="card-grid">
+
+      <div class="card type-export" data-type="export">
+        <span class="type-tag export">跨境出海</span>
+        <div class="plan-name">【115 韌性】Amazon AI 電商實戰陪跑</div>
+        <div class="agency">經濟部國際貿易署 主辦／外貿協會 執行</div>
+        <div class="info-row"><span class="label">對象</span> 欲拓展海外電商之台灣企業（3C、家用品、運動、寵物用品、行李箱等優先）</div>
+        <div class="info-row"><span class="label">截止</span> <span class="status-open">115/09/30 止（限量 50 家，額滿提前截止）</span></div>
+        <div class="info-row"><span class="label">執行期限</span> 115/02/01 – 115/09/30</div>
+        <div class="amount">總價值 15 萬元 ｜ 企業僅負擔 3 萬元（含最高 4 萬元廣告投放輔導金）</div>
+        <div class="desc">由 Amazon 全球開店 × 台灣經貿網合作的跨境電商陪跑專案，協助企業上架 Amazon 北美站（已有北美經驗者上架日本站）。提供六大核心服務：① 廣告投放補助（站內 Amazon 關鍵字＋站外 Google／GDN）；② 品牌形象建置（產品形象攝影／KOL 開箱影片／國際商標補貼擇一）；③ 一對一專屬顧問諮詢；④ 4 堂實戰訓練課程；⑤ Amazon 帳號開通＋上架手把手指導；⑥ AI 工具與站內外營運數據分析。福利加碼提供 Amazon 帳號月費 3 個月輔導資源。產品須通過美國安規檢測。</div>
+        <a class="link-btn" href="https://events.taiwantrade.com/2026Amazonsales" target="_blank">🔗 查看詳情</a>
+      </div>
+
+      <div class="card type-export" data-type="export">
+        <span class="type-tag export">跨境出海</span>
+        <div class="plan-name">跨境驗證輔導計畫（台北市數位轉型雙軌之一）</div>
+        <div class="agency">台北市政府產業發展局／台北市數位企業發展中心（DBC）</div>
+        <div class="info-row"><span class="label">對象</span> 登記於臺北市轄內之商業、公司及工廠，且具跨境電商銷售基礎或有意拓展跨境市場之企業</div>
+        <div class="info-row"><span class="label">截止</span> <span class="status-open">115/06/01 – 115/06/30 中午 12 時止</span></div>
+        <div class="info-row"><span class="label">執行期限</span> 115/07 – 115/09（10 月下旬撥款結案）</div>
+        <div class="amount">一般企業最高 8 萬元 ｜ 受美國關稅影響企業最高 10 萬元（補助比例 80%，企業自籌 20%）</div>
+        <div class="desc">北市府「店家數位升級＋企業跨境拓銷」雙軌之一，限於官網「數位補給站／跨境服務」頁面選擇方案後提出申請。六大模組涵蓋：M1 平台及官網上架、M2 商品頁優化、M3 行銷推廣與流量成長、M4 物流／FBA／包裝優化、M5 跨境營運支援、M6 營運策略顧問。需參與「跨境電商工作坊」任一梯次。受美國關稅影響加碼 2 萬元，須提出佐證文件。需無違章欠稅、無支票退票紀錄。</div>
+        <a class="link-btn" href="https://dbc.gov.taipei/CrossPlan" target="_blank">🔗 查看詳情</a>
+      </div>
+
+      <div class="card type-export" data-type="export">
+        <span class="type-tag export">跨境出海</span>
+        <div class="plan-name">「新北潮電商 2.0」亞馬遜銷售特訓班 第 2 梯次</div>
+        <div class="agency">新北市青年局 × Amazon 全球開店</div>
+        <div class="info-row"><span class="label">對象</span> 想跨境的零基礎賣家、自有品牌業者、斜槓青年、電商營運人員</div>
+        <div class="info-row"><span class="label">報名</span> <span class="status-open">115/05/07 – 115/07/02（受理中）</span></div>
+        <div class="info-row"><span class="label">上課期間</span> 115/06/02 – 115/08/13（共 6 堂，地點：新北市青職基地）</div>
+        <div class="amount">課程免費（保證金 2,000 元，到課率達 2/3 退還）｜ 設籍新北市學員最高 3 萬元行銷補助</div>
+        <div class="desc">由 Amazon 全球開店資深培訓講師親授，6 堂精實課程涵蓋：帳號開通與電商新手村、AI 工具解析、產品上架與開售、跨境物流與智能化發貨、廣告與品牌行銷、深度業務數據分析。新北市民專屬加碼：全程參與並成功於 Amazon 平台上架商品、設籍新北市之學員，可向青年局創資科申請最高 3 萬元行銷補助（須提交企劃審查，並於梯次結束後 1 個月內提出）。限額 50 名，僅實體授課。</div>
+        <a class="link-btn" href="https://www.youth.ntpc.gov.tw/youth/ch/app/course/view?module=course&id=181&serno=109d262a-4d06-4d88-9ad2-e0869baa2735" target="_blank">🔗 查看詳情</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== 經濟部 國際貿易署 ===== -->
+  <div class="dept-section">
+    <div class="dept-title"><span class="icon">🌍</span> 經濟部 國際貿易署</div>
+    <div class="card-grid">
+
+      <div class="card type-export" data-type="export">
+        <span class="type-tag export">跨境出海</span>
+        <div class="plan-name">補助公協會參加海外國際展覽</div>
+        <div class="agency">國際貿易署</div>
+        <div class="info-row"><span class="label">對象</span> 工業／輸出業公會</div>
+        <div class="info-row"><span class="label">申請</span> <span class="status-open">受理中（加碼 2 倍）</span></div>
+        <div class="amount">每攤 18～25 萬元</div>
+        <div class="desc">透過公協會團體力量，以「台灣館」形式參加海外大展，提升台灣產業整體形象與國際競爭力。整體補助金額較前一年成長 2 至 3 倍。</div>
+        <a class="link-btn" href="https://www.trade.gov.tw/Pages/detail.aspx?nodeID=4410&pid=725473&did=58690" target="_blank">🔗 查看詳情</a>
+      </div>
+
+      <div class="card type-export" data-type="export">
+        <span class="type-tag export">跨境出海</span>
+        <div class="plan-name">115 年下半年補助公協會海外參展建置臺灣館及辦理展覽加值活動</div>
+        <div class="agency">國際貿易署（TPPO 專案辦公室）</div>
+        <div class="info-row"><span class="label">對象</span> 工業／輸出業公會、進出口商業同業公會、相關非營利社團／財團法人</div>
+        <div class="info-row"><span class="label">截止</span> <span class="status-open">115/06/03 止（今日截止，逾期不受理）</span></div>
+        <div class="info-row"><span class="label">執行期限</span> 115/07/01 – 115/12/31</div>
+        <div class="amount">基本方案每攤 3～6 萬元／每展上限 500 萬元 ｜ 展覽加值活動每展上限 2,000 萬元</div>
+        <div class="desc">經濟部依「因應國際情勢強化經濟社會及民生國安韌性特別條例」於 115 年 5 月 4 日公告新梯次，補助公協會於海外指標展建置臺灣館並辦理論壇、記者會、買主交流等展覽加值活動，以拓展海外市場、強化國家整體形象。</div>
+        <a class="link-btn" href="https://market.meettaiwan.com/tppo/index.php?action=news-detail&id=84" target="_blank">🔗 查看詳情</a>
+      </div>
+
+      <div class="card type-export" data-type="export">
+        <span class="type-tag export">跨境出海</span>
+        <div class="plan-name">補助廠商分散及開拓海外市場計畫（IMDP）</div>
+        <div class="agency">國際貿易署</div>
+        <div class="info-row"><span class="label">對象</span> 受美國關稅影響之出進口廠商</div>
+        <div class="info-row"><span class="label">申請</span> <span class="status-open">受理中</span></div>
+        <div class="amount">單一企業最高 500 萬 ｜ 聯合申請最高 2,000 萬</div>
+        <div class="desc">協助企業布建海外行銷通路、分散市場並加強出口拓銷。補助標的含海外新設展示中心、服務中心、發貨倉庫、新增代理商或經銷商等。目前已通過 149 件申請案，補助金額 6.2 億元。</div>
+        <a class="link-btn" href="https://market.meettaiwan.com/d-imdp/" target="_blank">🔗 查看詳情</a>
+      </div>
+
+      <div class="card type-export" data-type="export">
+        <span class="type-tag export">跨境出海</span>
+        <div class="plan-name">開拓多元市場爭取海外訂單方案（近百億拓銷方案）</div>
+        <div class="agency">國際貿易署</div>
+        <div class="info-row"><span class="label">對象</span> 全體出口企業</div>
+        <div class="info-row"><span class="label">申請</span> <span class="status-open">已上路</span></div>
+        <div class="amount">總預算近百億元</div>
+        <div class="desc">全方位整合拓銷資源，含參展補助加碼 3 倍、買主來台直達措施、AI 行銷工具等多項子措施，因應美國關稅政策與全球供應鏈重組。</div>
+        <a class="link-btn" href="https://twustariff.ey.gov.tw/" target="_blank">🔗 查看詳情</a>
+      </div>
+
+      <div class="card type-export" data-type="export">
+        <span class="type-tag export">跨境出海</span>
+        <div class="plan-name">新興市場領航計畫 — 拓銷專案</div>
+        <div class="agency">國際貿易署（商研院執行）</div>
+        <div class="info-row"><span class="label">對象</span> 我國業者（個別或供應鏈申請）</div>
+        <div class="info-row"><span class="label">市場</span> 東協六國、印度、日本、韓國</div>
+        <div class="info-row"><span class="label">申請</span> <span class="status-open">受理中</span></div>
+        <div class="amount">免費輔導（含買主媒合、專家諮詢、行銷推廣）</div>
+        <div class="desc">鎖定智慧醫療、智慧安防、綠色建築、潔淨能源、生技保健五大拓銷專案，提供買主需求掌握、專家諮詢、多元行銷推廣及專業買主一對一媒合。</div>
+        <a class="link-btn" href="https://2026project.cdri.org.tw/" target="_blank">🔗 查看詳情</a>
+      </div>
+
+      <div class="card type-export" data-type="export">
+        <span class="type-tag export">跨境出海</span>
+        <div class="plan-name">補助公司或商號參加海外國際展覽（115 年度第 2 次）</div>
+        <div class="agency">國際貿易署</div>
+        <div class="info-row"><span class="label">對象</span> 具進出口實績之出進口廠商（新創、拓銷新南向農業業者得例外適用）</div>
+        <div class="info-row"><span class="label">截止</span> <span class="status-closed">115/05/19 已截止，待新梯次公告</span></div>
+        <div class="info-row"><span class="label">執行期限</span> 115/07/01 – 115/12/31</div>
+        <div class="amount">每展最高 16 萬元（因應關稅加碼 3 倍）</div>
+        <div class="desc">經濟部 2026/04/24 公告第 2 次受理，減輕廠商參加海外國際展覽負擔，協助拓展海外市場、爭取訂單。因應美國關稅衝擊，補助金額加碼至原來的 3 倍，優先順位涵蓋美國、德國、非洲、新南向 18 國、CPTPP 會員國、邦交國與中東歐潛力國等。全面線上申請（apply.trade.gov.tw/espo），不接受紙本。</div>
+        <a class="link-btn" href="https://www.trade.gov.tw/Pages/Detail.aspx?nodeID=39&pid=814323" target="_blank">🔗 查看詳情</a>
+      </div>
+
+      <div class="card type-export" data-type="export">
+        <span class="type-tag export">跨境出海</span>
+        <div class="plan-name">因應貿易自由化加強輔導型產業國際拓銷補助</div>
+        <div class="agency">國際貿易署（執行單位：TPPO 專案辦公室）</div>
+        <div class="info-row"><span class="label">對象</span> 22 項加強輔導型產業公協會</div>
+        <div class="info-row"><span class="label">截止</span> <span class="status-closed">115/04/27 已截止，待新梯次公告</span></div>
+        <div class="amount">每一公協會最高 100 萬元</div>
+        <div class="desc">針對成衣、鞋類、家電、陶瓷、石材等 22 項易受貿易自由化衝擊之產業，補助參加國際展覽及辦理非展覽活動（組團赴國外拓展貿易、參加國際經貿會議等）。</div>
+        <a class="link-btn" href="https://www.trade.gov.tw/Pages/Detail.aspx?nodeID=39&pid=813371" target="_blank">🔗 查看詳情</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== 外貿協會（台灣經貿網） ===== -->
+  <div class="dept-section">
+    <div class="dept-title"><span class="icon">🛒</span> 外貿協會（台灣經貿網）</div>
+    <div class="card-grid">
+
+      <div class="card type-export" data-type="export">
+        <span class="type-tag export">跨境出海</span>
+        <div class="plan-name">跨境電商海外拓銷韌性輔導方案</div>
+        <div class="agency">外貿協會 數位商務處</div>
+        <div class="info-row"><span class="label">對象</span> 出進口廠商</div>
+        <div class="info-row"><span class="label">內容</span> AI 行銷工具、跨境電商平台上架輔導</div>
+        <div class="info-row"><span class="label">申請</span> <span class="status-open">115 年度受理中</span></div>
+        <div class="amount">依方案而定（政府全額或部分補助）</div>
+        <div class="desc">運用台灣經貿網與 Google Ads 等多項數位行銷資源，協助中小企業運用 AI 科技行銷應對美國關稅挑戰，含 Newegg、Walmart、Amazon、eBay 等多平台拓銷輔導。</div>
+        <a class="link-btn" href="https://info.taiwantrade.com/" target="_blank">🔗 查看詳情</a>
+      </div>
+
+      <div class="card type-export" data-type="export">
+        <span class="type-tag export">跨境出海</span>
+        <div class="plan-name">運用數位新貿易模式計畫</div>
+        <div class="agency">外貿協會</div>
+        <div class="info-row"><span class="label">對象</span> 具出口潛力之中小企業</div>
+        <div class="info-row"><span class="label">內容</span> 數位行銷診斷、顧問與輔導</div>
+        <div class="amount">輔導型補助（依方案核定）</div>
+        <div class="desc">提供數位行銷診斷、顧問諮詢與實務輔導，協助中小企業建立數位貿易能力，運用數位工具拓展國際市場。</div>
+        <a class="link-btn" href="https://www.taitra.org.tw/cp.aspx?n=17" target="_blank">🔗 查看詳情</a>
+      </div>
+
+      <div class="card type-export" data-type="export">
+        <span class="type-tag export">跨境出海</span>
+        <div class="plan-name">6 大 AI 行銷方案（數位貿易政府相挺）</div>
+        <div class="agency">外貿協會 台灣經貿網</div>
+        <div class="info-row"><span class="label">對象</span> 台灣經貿網會員廠商</div>
+        <div class="info-row"><span class="label">內容</span> AI 影音行銷、社群行銷、數位廣告</div>
+        <div class="info-row"><span class="label">申請</span> <span class="status-open">免費報名</span></div>
+        <div class="amount">免費（政府全額補助）</div>
+        <div class="desc">提供 AI 影音行銷、社群行銷、數位廣告投放等 6 大方案，協助廠商運用 AI 工具進行海外數位行銷，搶攻跨境商機。</div>
+        <a class="link-btn" href="https://info.taiwantrade.com/" target="_blank">🔗 查看詳情</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== 經濟部 產業發展署 ===== -->
+  <div class="dept-section">
+    <div class="dept-title"><span class="icon">🏭</span> 經濟部 產業發展署</div>
+    <div class="card-grid">
+
+      <div class="card type-transform" data-type="transform">
+        <span class="type-tag transform">產業轉型</span>
+        <div class="plan-name">研發轉型補助 — 個案補助</div>
+        <div class="agency">產業發展署</div>
+        <div class="info-row"><span class="label">對象</span> 受美國關稅影響之中小型製造業</div>
+        <div class="info-row"><span class="label">申請</span> <span class="status-open">受理中</span></div>
+        <div class="amount">每家最高 500 萬元（自籌 50% 以上）</div>
+        <div class="desc">支持產品開發、技術加值、雙軸轉型（低碳＋智慧化），含設備汰舊換新。目前已通過 616 件申請案，補助金額 30.7 億元，以金屬機電業最多。</div>
+        <a class="link-btn" href="https://twustariff.ey.gov.tw/" target="_blank">🔗 查看詳情</a>
+      </div>
+
+      <div class="card type-transform" data-type="transform">
+        <span class="type-tag transform">產業轉型</span>
+        <div class="plan-name">研發轉型補助 — 產業聯盟</div>
+        <div class="agency">產業發展署</div>
+        <div class="info-row"><span class="label">對象</span> 製造業聯盟</div>
+        <div class="info-row"><span class="label">申請</span> <span class="status-open">受理中</span></div>
+        <div class="amount">每案最高 4,000 萬元（自籌 50% 以上）</div>
+        <div class="desc">鼓勵製造業者組成產業聯盟，共同推動研發轉型，以聯盟力量提升整體產業競爭力。全新設備購置費不得超過全案總經費 40%。</div>
+        <a class="link-btn" href="https://twustariff.ey.gov.tw/" target="_blank">🔗 查看詳情</a>
+      </div>
+
+      <div class="card type-transform" data-type="transform">
+        <span class="type-tag transform">產業轉型</span>
+        <div class="plan-name">TIIP 產業升級創新平台輔導計畫</div>
+        <div class="agency">產業發展署</div>
+        <div class="info-row"><span class="label">對象</span> 各產業企業（含中堅企業）</div>
+        <div class="info-row"><span class="label">申請</span> <span class="status-open">持續受理</span></div>
+        <div class="amount">依計畫類型，大型計畫可達數千萬元</div>
+        <div class="desc">涵蓋產業高值化、創新優化、新興育成及主題式研發（機器人零組件、無人機、關鍵礦物、IC 設計等），推動產業 AI 化與數位轉型。</div>
+        <a class="link-btn" href="https://eii.nat.gov.tw/tiip/news_list.php?m=1" target="_blank">🔗 查看詳情</a>
+      </div>
+
+      <div class="card type-transform" data-type="transform">
+        <span class="type-tag transform">產業轉型</span>
+        <div class="plan-name">CITD 協助傳統產業技術開發計畫</div>
+        <div class="agency">產業發展署</div>
+        <div class="info-row"><span class="label">對象</span> 傳統產業（製造業為主）</div>
+        <div class="info-row"><span class="label">申請</span> <span class="status-tbd">年度公告</span></div>
+        <div class="amount">產品開發最高 200 萬 ｜ 研發聯盟最高 1,000 萬</div>
+        <div class="desc">協助傳統產業導入數位科技進行製程升級，含自動化、AI 檢測、智慧排程等應用。</div>
+        <a class="link-btn" href="https://www.citd.moeaidb.gov.tw/" target="_blank">🔗 查看詳情</a>
+      </div>
+
+      <div class="card type-transform" data-type="transform">
+        <span class="type-tag transform">產業轉型</span>
+        <div class="plan-name">製造部門淨零轉型推動計畫</div>
+        <div class="agency">產業發展署</div>
+        <div class="info-row"><span class="label">對象</span> 製造業</div>
+        <div class="info-row"><span class="label">申請</span> <span class="status-open">執行中</span></div>
+        <div class="amount">依個案核定</div>
+        <div class="desc">推動製造業淨零碳排轉型，協助企業導入碳管理機制、能源管理系統、低碳製程技術，涵蓋電子資訊業、印刷電路板、自行車等產業。</div>
+        <a class="link-btn" href="https://www.ida.gov.tw/" target="_blank">🔗 查看詳情</a>
+      </div>
+
+      <div class="card type-transform" data-type="transform">
+        <span class="type-tag transform">產業轉型</span>
+        <div class="plan-name">納管及特定工廠研發轉型個案補助</div>
+        <div class="agency">產業發展署</div>
+        <div class="info-row"><span class="label">對象</span> 納管工廠、特定工廠</div>
+        <div class="info-row"><span class="label">申請</span> <span class="status-open">受理中</span></div>
+        <div class="amount">每案最高 300 萬元</div>
+        <div class="desc">協助納管工廠、特登工廠及工廠改善計畫階段之業者進行研發轉型，補助比率 50%。</div>
+        <a class="link-btn" href="https://www.ida.gov.tw/" target="_blank">🔗 查看詳情</a>
+      </div>
+
+      <div class="card type-transform" data-type="transform">
+        <span class="type-tag transform">產業轉型</span>
+        <div class="plan-name">企業數位人才實作培育補助</div>
+        <div class="agency">產業發展署</div>
+        <div class="info-row"><span class="label">對象</span> 製造業及其技術服務業</div>
+        <div class="info-row"><span class="label">內容</span> 數位外銷人才培育、iPAS 鑑定</div>
+        <div class="amount">依計畫核定（現金補助）</div>
+        <div class="desc">發展企業數位外銷所需的人力資本，培育計畫須同時包含在職員工及在學學生，鼓勵納入 AI 應用相關內容。</div>
+        <a class="link-btn" href="https://www.ida.gov.tw/" target="_blank">🔗 查看詳情</a>
+      </div>
+
+      <div class="card type-transform" data-type="transform">
+        <span class="type-tag transform">產業轉型</span>
+        <div class="plan-name">中小型製造業接班傳承 AI 應用數位轉型</div>
+        <div class="agency">產業發展署</div>
+        <div class="info-row"><span class="label">對象</span> 中小型製造業（接班人主導）</div>
+        <div class="info-row"><span class="label">截止</span> <span class="status-closed">115/04/27 已截止，待新梯次公告</span></div>
+        <div class="amount">依計畫核定</div>
+        <div class="desc">鼓勵企業接班人運用 AI 與數位科技進行數位轉型，重塑企業 DNA，創造新商業模式，促使企業完成接班任務。</div>
+        <a class="link-btn" href="https://www.moea.gov.tw/Mns/populace/news/News.aspx?kind=2&menu_id=41&news_id=121972" target="_blank">🔗 查看詳情</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== 經濟部 中小及新創企業署 ===== -->
+  <div class="dept-section">
+    <div class="dept-title"><span class="icon">🏢</span> 經濟部 中小及新創企業署</div>
+    <div class="card-grid">
+
+      <div class="card type-both" data-type="both">
+        <span class="type-tag both">出海＋轉型</span>
+        <div class="plan-name">SBIR 小型企業創新研發計畫</div>
+        <div class="agency">中小及新創企業署</div>
+        <div class="info-row"><span class="label">對象</span> 中小企業</div>
+        <div class="info-row"><span class="label">申請</span> <span class="status-open">隨到隨審（全年受理）</span></div>
+        <div class="amount">Phase 1 最高 150 萬 ｜ Phase 2 最高 1,200 萬 ｜ Phase 2+ 最高 600 萬</div>
+        <div class="desc">鼓勵中小企業進行技術創新研發，含 AI、IoT、數位科技等領域。115 年度起提高補助額度，聯合型最高 2,500 萬元。可用於跨境相關技術研發。</div>
+        <a class="link-btn" href="https://sbir.org.tw/" target="_blank">🔗 查看詳情</a>
+      </div>
+
+      <div class="card type-export" data-type="export">
+        <span class="type-tag export">跨境出海</span>
+        <div class="plan-name">推動中小企業創新經濟開拓市場計畫</div>
+        <div class="agency">中小及新創企業署</div>
+        <div class="info-row"><span class="label">對象</span> 中小企業</div>
+        <div class="info-row"><span class="label">申請</span> <span class="status-open">執行中（已公告核定名單）</span></div>
+        <div class="amount">依個案核定</div>
+        <div class="desc">協助中小企業透過創新經營模式開拓國內外市場，包含市場拓展輔導、品牌行銷、通路開發、數位行銷等。</div>
+        <a class="link-btn" href="https://www.sme.gov.tw/list-tw-2275" target="_blank">🔗 查看詳情</a>
+      </div>
+
+      <div class="card type-export" data-type="export">
+        <span class="type-tag export">跨境出海</span>
+        <div class="plan-name">社會創新海外拓展計畫</div>
+        <div class="agency">中小及新創企業署</div>
+        <div class="info-row"><span class="label">對象</span> 社會創新組織</div>
+        <div class="info-row"><span class="label">申請</span> <span class="status-open">遴選簡章已公告</span></div>
+        <div class="amount">依計畫核定</div>
+        <div class="desc">協助社會創新組織拓展海外市場，將台灣社會創新解決方案推向國際。</div>
+        <a class="link-btn" href="https://www.sme.gov.tw/list-tw-2275" target="_blank">🔗 查看詳情</a>
+      </div>
+
+      <div class="card type-transform" data-type="transform">
+        <span class="type-tag transform">產業轉型</span>
+        <div class="plan-name">中小型製造業低碳及智慧化升級轉型補助（以大帶小）</div>
+        <div class="agency">中小及新創企業署</div>
+        <div class="info-row"><span class="label">對象</span> 僱用 10 人以上製造業</div>
+        <div class="info-row"><span class="label">申請</span> <span class="status-open">受理中</span></div>
+        <div class="amount">低碳最高 3,000 萬 ｜ 智慧化最高 2,000 萬</div>
+        <div class="desc">以中心廠帶動供應鏈業者，加速導入低碳化、智慧化相關技術、設備及管理機制。需依法辦理工廠登記。</div>
+        <a class="link-btn" href="https://www.sme.gov.tw/caas/article-caas-3040-14644" target="_blank">🔗 查看詳情</a>
+      </div>
+
+      <div class="card type-transform" data-type="transform">
+        <span class="type-tag transform">產業轉型</span>
+        <div class="plan-name">30 人以下製造業數位轉型培力補助</div>
+        <div class="agency">中小及新創企業署</div>
+        <div class="info-row"><span class="label">對象</span> 30 人以下中小型製造業</div>
+        <div class="info-row"><span class="label">申請</span> <span class="status-open">受理中</span></div>
+        <div class="amount">每家最高 10 萬元</div>
+        <div class="desc">針對小型製造業提供數位轉型培力，含 AI 課程補助、數位工具導入，降低數位化門檻。</div>
+        <a class="link-btn" href="https://www.sme.gov.tw/list-tw-2275" target="_blank">🔗 查看詳情</a>
+      </div>
+
+      <div class="card type-transform" data-type="transform">
+        <span class="type-tag transform">產業轉型</span>
+        <div class="plan-name">中小微企業 AI 創新應用輔導計畫</div>
+        <div class="agency">中小及新創企業署</div>
+        <div class="info-row"><span class="label">對象</span> 中小微企業</div>
+        <div class="info-row"><span class="label">內容</span> AI 創新應用、國際鏈結（日本）</div>
+        <div class="info-row"><span class="label">申請</span> <span class="status-open">申請須知已公告</span></div>
+        <div class="amount">依方案核定</div>
+        <div class="desc">協助中小微企業導入 AI 創新應用，含國際鏈結（日本）招募企業作業，推動 AI 應用落地。</div>
+        <a class="link-btn" href="https://www.sme.gov.tw/list-tw-2275" target="_blank">🔗 查看詳情</a>
+      </div>
+
+      <div class="card type-transform" data-type="transform">
+        <span class="type-tag transform">產業轉型</span>
+        <div class="plan-name">新創賦能中小企業升級轉型計畫</div>
+        <div class="agency">中小及新創企業署</div>
+        <div class="info-row"><span class="label">對象</span> 中小企業</div>
+        <div class="info-row"><span class="label">申請</span> <span class="status-open">申請須知已公告</span></div>
+        <div class="amount">依計畫核定</div>
+        <div class="desc">透過新創能量賦能中小企業，協助傳統中小企業導入新創技術與商業模式，加速升級轉型。</div>
+        <a class="link-btn" href="https://www.sme.gov.tw/list-tw-2275" target="_blank">🔗 查看詳情</a>
+      </div>
+
+      <div class="card type-transform" data-type="transform">
+        <span class="type-tag transform">產業轉型</span>
+        <div class="plan-name">臺灣雲市集（T-Cloud）數位點數補助</div>
+        <div class="agency">中小及新創企業署</div>
+        <div class="info-row"><span class="label">對象</span> 中小微型企業</div>
+        <div class="info-row"><span class="label">內容</span> 雲端軟體採購補助（CRM、ERP 等）</div>
+        <div class="amount">數位點數補助（依方案核定）</div>
+        <div class="desc">補助企業採購雲端軟體，加速數位化。含雲市集工業館（製造業專用），協助導入 CRM、ERP、雲端工具等數位解決方案。</div>
+        <a class="link-btn" href="https://www.tcloud.gov.tw/" target="_blank">🔗 查看詳情</a>
+      </div>
+
+      <div class="card type-export" data-type="export">
+        <span class="type-tag export">跨境出海</span>
+        <div class="plan-name">國際主題聯盟輔導</div>
+        <div class="agency">中小及新創企業署</div>
+        <div class="info-row"><span class="label">對象</span> 10 家以上中小企業聯盟</div>
+        <div class="info-row"><span class="label">申請</span> <span class="status-tbd">首梯已截止，後續梯次待公告</span></div>
+        <div class="amount">每聯盟最高 150 萬元</div>
+        <div class="desc">鼓勵中小企業籌組「主題式聯盟」，整合資源共同拓展海外市場，以「以大帶小」方式拓銷，東協紐澳優先。</div>
+        <a class="link-btn" href="https://www.sme.gov.tw/list-tw-2275" target="_blank">🔗 查看詳情</a>
+      </div>
+
+      <div class="card type-transform" data-type="transform">
+        <span class="type-tag transform">產業轉型</span>
+        <div class="plan-name">提升中小企業智慧化經營效能計畫</div>
+        <div class="agency">中小及新創企業署</div>
+        <div class="info-row"><span class="label">對象</span> 中小企業</div>
+        <div class="info-row"><span class="label">截止</span> <span class="status-closed">115/03/10 已截止</span></div>
+        <div class="amount">依方案而定（總預算 3.1 億元）</div>
+        <div class="desc">聚焦「導入已成熟的 AI/數位工具」，含企業數位診斷、產業 AI 教案培訓、AI 導入應用輔導三大服務。門檻最低的 AI 導入補助管道。</div>
+        <a class="link-btn" href="https://www.sme.gov.tw/list-tw-2275" target="_blank">🔗 查看詳情</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== 經濟部 商業發展署 ===== -->
+  <div class="dept-section">
+    <div class="dept-title"><span class="icon">🛍️</span> 經濟部 商業發展署</div>
+    <div class="card-grid">
+
+      <div class="card type-both" data-type="both">
+        <span class="type-tag both">出海＋轉型</span>
+        <div class="plan-name">SIIR 服務業創新研發計畫</div>
+        <div class="agency">商業發展署</div>
+        <div class="info-row"><span class="label">對象</span> 服務業企業 / 製造服務化企業</div>
+        <div class="info-row"><span class="label">申請</span> <span class="status-open">常態受理（第二梯次待公告）</span></div>
+        <div class="amount">個別最高 150 萬 ｜ 合作最高 800 萬 ｜ 國際化最高 1,000 萬</div>
+        <div class="desc">115 年度延續「智慧化」與「低碳化」兩大主軸。國際化進階創新類別適合有跨境商模的品牌，推廣費上限放寬至補助款 60%，可核銷 Amazon 等外部通路上架費。結案時海外產值須占總增加產值 50% 以上。</div>
+        <a class="link-btn" href="https://gcis.nat.gov.tw/neo-s/" target="_blank">🔗 查看詳情</a>
+      </div>
+
+      <div class="card type-transform" data-type="transform">
+        <span class="type-tag transform">產業轉型</span>
+        <div class="plan-name">智慧商業減碳補助計畫</div>
+        <div class="agency">商業發展署</div>
+        <div class="info-row"><span class="label">對象</span> 商業服務業</div>
+        <div class="info-row"><span class="label">申請</span> <span class="status-open">受理中</span></div>
+        <div class="amount">單家 30 萬 ｜ 聯合最高 150 萬</div>
+        <div class="desc">協助商業服務業導入智慧化與減碳方案，補助標的含 CRM 系統、IoT 應用、派車路線優化等。</div>
+        <a class="link-btn" href="https://gcis.nat.gov.tw/" target="_blank">🔗 查看詳情</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== 數位發展部 ===== -->
+  <div class="dept-section">
+    <div class="dept-title"><span class="icon">💻</span> 數位發展部</div>
+    <div class="card-grid">
+
+      <div class="card type-transform" data-type="transform">
+        <span class="type-tag transform">產業轉型</span>
+        <div class="plan-name">提升資服業數位創新動能</div>
+        <div class="agency">數位產業署</div>
+        <div class="info-row"><span class="label">對象</span> 軟體與資訊服務業</div>
+        <div class="info-row"><span class="label">內容</span> 雲端服務開發、AI 應用擴散</div>
+        <div class="amount">依計畫核定</div>
+        <div class="desc">補助資服業者打造智慧雲端服務，加速各行各業數位轉型，並輔導業者規模化與國際化。</div>
+        <a class="link-btn" href="https://moda.gov.tw/" target="_blank">🔗 查看詳情</a>
+      </div>
+
+      <div class="card type-transform" data-type="transform">
+        <span class="type-tag transform">產業轉型</span>
+        <div class="plan-name">AI 算力池與產業 AI 化推動</div>
+        <div class="agency">數位產業署</div>
+        <div class="info-row"><span class="label">對象</span> AI 新創、資服業者</div>
+        <div class="info-row"><span class="label">內容</span> GPU 算力資源、AI 模型開發</div>
+        <div class="amount">依計畫核定</div>
+        <div class="desc">建置 GPU 算力池，已協助 186 家業者開發 266 個 AI 模型與服務。搭配百億 AI 新創基金。</div>
+        <a class="link-btn" href="https://moda.gov.tw/" target="_blank">🔗 查看詳情</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== 國科會 ===== -->
+  <div class="dept-section">
+    <div class="dept-title"><span class="icon">🔬</span> 國家科學及技術委員會（國科會）</div>
+    <div class="card-grid">
+
+      <div class="card type-transform" data-type="transform">
+        <span class="type-tag transform">產業轉型</span>
+        <div class="plan-name">產學合作計畫</div>
+        <div class="agency">國科會（NSTC）</div>
+        <div class="info-row"><span class="label">對象</span> 企業 + 大學合作</div>
+        <div class="info-row"><span class="label">申請</span> <span class="status-tbd">年度公告</span></div>
+        <div class="amount">依計畫規模核定</div>
+        <div class="desc">鼓勵企業與學術機構合作進行 AI 與數位科技研發，培育產業 AI 應用人才。可將 AI 解決方案推向更大市場。</div>
+        <a class="link-btn" href="https://www.nstc.gov.tw/" target="_blank">🔗 查看詳情</a>
+      </div>
+
+      <div class="card type-both" data-type="both">
+        <span class="type-tag both">出海＋轉型</span>
+        <div class="plan-name">臺灣 AI 行動計畫 2.0（2023-2026）</div>
+        <div class="agency">國科會統籌、跨部會執行</div>
+        <div class="info-row"><span class="label">性質</span> 國家級頂層 AI 戰略架構</div>
+        <div class="info-row"><span class="label">預算</span> 115 年度科技預算約 157 億元</div>
+        <div class="amount">五大主軸、跨部會資源整合</div>
+        <div class="desc">涵蓋人才優化、技術培育、營運環境、國際影響力、人文社會五大主軸，為各補助計畫之上位政策。已培育超過 33,000 名 AI 應用人才。</div>
+        <a class="link-btn" href="https://www.nstc.gov.tw/" target="_blank">🔗 查看詳情</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== 財務工具 ===== -->
+  <div class="dept-section">
+    <div class="dept-title"><span class="icon">💰</span> 財務支持工具（貸款 / 稅務優惠）</div>
+    <div class="card-grid">
+
+      <div class="card type-both" data-type="both">
+        <span class="type-tag both">出海＋轉型</span>
+        <div class="plan-name">外銷貸款優惠保證加碼</div>
+        <div class="agency">經濟部（信保基金）</div>
+        <div class="info-row"><span class="label">對象</span> 中小企業 / 非中小企業</div>
+        <div class="info-row"><span class="label">申請</span> <span class="status-open">受理中</span></div>
+        <div class="amount">中小企業最高 6,000 萬 ｜ 非中小企業最高 1 億</div>
+        <div class="desc">中小企業保證成數 9.5 成、全額減免保證手續費最長 2 年。非中小企業保證成數 8 至 9 成。目前已承保 51 件，融資金額約 4.6 億元。</div>
+        <a class="link-btn" href="https://twustariff.ey.gov.tw/" target="_blank">🔗 查看詳情</a>
+      </div>
+
+      <div class="card type-both" data-type="both">
+        <span class="type-tag both">出海＋轉型</span>
+        <div class="plan-name">中小微企業多元發展專案貸款加碼</div>
+        <div class="agency">經濟部</div>
+        <div class="info-row"><span class="label">對象</span> 中小微企業</div>
+        <div class="info-row"><span class="label">申請</span> <span class="status-open">受理中</span></div>
+        <div class="amount">最高 3,500 萬元（利率上限 2.22%）</div>
+        <div class="desc">1,000 萬元以內利率減碼 1.5%（最長 6 個月），100 萬元以內保證成數 10 成。目前已核准 1,053 件，核貸金額 94.8 億元。</div>
+        <a class="link-btn" href="https://twustariff.ey.gov.tw/" target="_blank">🔗 查看詳情</a>
+      </div>
+
+      <div class="card type-transform" data-type="transform">
+        <span class="type-tag transform">產業轉型</span>
+        <div class="plan-name">產業創新條例 第 10-1 條 研發投資抵減</div>
+        <div class="agency">經濟部 / 財政部</div>
+        <div class="info-row"><span class="label">對象</span> 從事 AI 相關研發之企業</div>
+        <div class="info-row"><span class="label">性質</span> 營所稅抵減（非補助金）</div>
+        <div class="amount">當年度研發支出 15% 或三年平均超額 10%</div>
+        <div class="desc">AI 研發支出可申請營所稅抵減，與補助金不衝突，可同時享有，形成雙重財務槓桿。先用補助降低研發成本，再用抵減減輕稅負。</div>
+        <a class="link-btn" href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0040051" target="_blank">🔗 查看詳情</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== Finder View ===== -->
+  <div id="finderView" class="hidden">
+    <div class="finder-panel">
+      <h2>🎯 請回答以下三個問題</h2>
+      <div class="finder-filter-group">
+        <div class="finder-item">
+          <label class="question">Q1：貴公司是否有進出口實績？</label>
+          <div class="finder-radio-group">
+            <div class="finder-radio-option">
+              <input type="radio" name="f-export" id="f-export-yes" value="yes">
+              <label for="f-export-yes" class="radio-label">✅ 有</label>
+            </div>
+            <div class="finder-radio-option">
+              <input type="radio" name="f-export" id="f-export-no" value="no">
+              <label for="f-export-no" class="radio-label">❌ 沒有</label>
+            </div>
+          </div>
+        </div>
+        <div class="finder-item">
+          <label class="question">Q2：貴公司是否為製造業？</label>
+          <div class="finder-radio-group">
+            <div class="finder-radio-option">
+              <input type="radio" name="f-mfg" id="f-mfg-yes" value="yes">
+              <label for="f-mfg-yes" class="radio-label">🏭 是</label>
+            </div>
+            <div class="finder-radio-option">
+              <input type="radio" name="f-mfg" id="f-mfg-no" value="no">
+              <label for="f-mfg-no" class="radio-label">🏢 不是</label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="finder-filter-group" style="margin-top:1rem;">
+        <div class="finder-item" style="min-width:100%;">
+          <label class="question">Q3：貴公司目前的需求方向？</label>
+          <div class="finder-radio-group">
+            <div class="finder-radio-option">
+              <input type="radio" name="f-goal" id="f-goal-export" value="export">
+              <label for="f-goal-export" class="radio-label">🌐 拓展海外市場</label>
+            </div>
+            <div class="finder-radio-option">
+              <input type="radio" name="f-goal" id="f-goal-transform" value="transform">
+              <label for="f-goal-transform" class="radio-label">🔧 升級轉型／研發創新</label>
+            </div>
+            <div class="finder-radio-option">
+              <input type="radio" name="f-goal" id="f-goal-both" value="both">
+              <label for="f-goal-both" class="radio-label">🤝 都想了解</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="finder-result-count" id="finderResultCount" style="display:none;">
+      符合條件的補助方案共 <strong id="finderMatchNum">0</strong> 項
+    </div>
+
+    <div id="finderCardList"></div>
+
+    <div class="finder-no-result" id="finderNoResult">
+      <div class="emoji">🤔</div>
+      <p>請先回答上方三個問題，系統將自動篩選適合的補助方案。</p>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    <strong>⚠ 免責聲明：</strong>本頁面資訊係依據公開資料彙整，僅供參考。各計畫之申請資格、補助金額、截止日期等細節，請以各主管機關官方網站最新公告為準。部分計畫可能已截止或尚未公告新梯次。
+  </div>
+
+</div>
+
+<div class="footer">
+  資料來源：
+  <a href="https://www.trade.gov.tw/" target="_blank">經濟部國際貿易署</a> ｜
+  <a href="https://www.ida.gov.tw/" target="_blank">經濟部產業發展署</a> ｜
+  <a href="https://www.sme.gov.tw/" target="_blank">經濟部中小及新創企業署</a> ｜
+  <a href="https://gcis.nat.gov.tw/" target="_blank">經濟部商業發展署</a> ｜
+  <a href="https://moda.gov.tw/" target="_blank">數位發展部</a> ｜
+  <a href="https://www.moea.gov.tw/" target="_blank">經濟部</a> ｜
+  <a href="https://www.taitra.org.tw/" target="_blank">外貿協會</a> ｜
+  <a href="https://twustariff.ey.gov.tw/" target="_blank">臺美關稅談判及產業支持方案</a>
+  <br>本頁面僅供參考，實際內容以各主管機關官方公告為準。
+  <br>免付費諮詢專線：0800-280-280 / 0800-000-257
+</div>
+
+<script>
+// ===== Tab switching =====
+const cardView = document.querySelectorAll('.dept-section');
+const finderView = document.getElementById('finderView');
+const disclaimerEl = document.querySelector('.disclaimer');
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+
+    if (filter === 'finder') {
+      cardView.forEach(s => s.classList.add('hidden'));
+      finderView.classList.remove('hidden');
+      disclaimerEl.classList.add('hidden');
+    } else {
+      finderView.classList.add('hidden');
+      disclaimerEl.classList.remove('hidden');
+      document.querySelectorAll('.card[data-type]').forEach(card => {
+        const type = card.dataset.type;
+        if (filter === 'all') {
+          card.classList.remove('hidden');
+        } else if (filter === 'export') {
+          card.classList.toggle('hidden', type !== 'export' && type !== 'both');
+        } else if (filter === 'transform') {
+          card.classList.toggle('hidden', type !== 'transform' && type !== 'both');
+        }
+      });
+      cardView.forEach(section => {
+        const visibleCards = section.querySelectorAll('.card:not(.hidden)');
+        section.classList.toggle('hidden', visibleCards.length === 0);
+      });
+    }
+  });
+});
+
+// ===== Finder logic =====
+const programs = [
+  { name:"補助公司或商號參加海外國際展覽", agency:"國際貿易署", amount:"每展最高 16 萬元", type:"海外拓銷", desc:"減輕廠商參加海外國際展覽負擔，協助拓展海外市場、爭取訂單，提高我國商品國際能見度。", target:"出進口廠商", status:"✅ 受理中", requireExport:true, requireMfg:false, tags:["需進出口實績","不限製造業","線上申請","因應關稅加碼3倍"], note:"前一年須有進出口實績（新創及新南向農業可免）" },
+  { name:"補助公協會參加海外國際展覽", agency:"國際貿易署", amount:"每攤 18～25 萬元", type:"海外拓銷", desc:"透過公協會團體力量，以「台灣館」形式參加海外大展，提升台灣產業整體形象與國際競爭力。", target:"工業/輸出業公會", status:"✅ 受理中", requireExport:true, requireMfg:false, tags:["公協會申請","不限製造業","因應關稅加碼2倍"], note:"申請主體為公協會，非個別企業直接申請" },
+  { name:"補助廠商分散及開拓海外市場計畫（IMDP）", agency:"國際貿易署", amount:"單一企業最高 500 萬元", type:"海外拓銷", desc:"協助企業布建海外行銷通路，分散市場並加強出口拓銷，因應美國關稅衝擊。", target:"受關稅影響之出進口廠商", status:"✅ 受理中", requireExport:true, requireMfg:false, tags:["需進出口實績","不限製造業","聯合申請最高2000萬","需受關稅影響"], note:"須提出受美國關稅政策影響之情形說明及佐證資料" },
+  { name:"開拓多元市場爭取海外訂單方案（近百億拓銷方案）", agency:"國際貿易署", amount:"總預算近百億元", type:"海外拓銷", desc:"全方位整合拓銷資源，協助台灣企業主動出擊爭取海外訂單，因應美國關稅政策與全球供應鏈重組。", target:"全體出口企業", status:"✅ 已上路", requireExport:true, requireMfg:false, tags:["需進出口實績","不限製造業","參展補助加碼3倍","買主直達措施"], note:"含多項子措施，參展補助加碼、買主來台、AI行銷工具等" },
+  { name:"研發轉型補助（個案補助）", agency:"產業發展署", amount:"每案最高 500 萬元", type:"製造業轉型", desc:"針對受美國關稅影響之製造業企業，支持產品開發、技術加值、雙軸轉型（低碳＋智慧化）。", target:"中小型製造業", status:"✅ 受理中", requireExport:false, requireMfg:true, tags:["限製造業","不需進出口實績","需工廠登記","補助比率50%"], note:"須已完成工廠登記之中小型製造業，且明確受美國關稅影響" },
+  { name:"研發轉型補助（產業聯盟）", agency:"產業發展署", amount:"每案最高 4,000 萬元", type:"製造業轉型", desc:"鼓勵製造業者組成產業聯盟，共同推動研發轉型，以聯盟力量提升整體產業競爭力。", target:"製造業聯盟", status:"✅ 受理中", requireExport:false, requireMfg:true, tags:["限製造業","不需進出口實績","聯盟申請","補助比率50%"], note:"需組成產業聯盟共同申請" },
+  { name:"產業升級創新平台輔導計畫（TIIP）", agency:"產業發展署", amount:"依計畫類型而定", type:"製造業轉型", desc:"透過產業高值化、創新優化、新興育成及主題式研發等多元計畫類型，推動產業升級創新。", target:"各產業企業", status:"✅ 持續受理", requireExport:false, requireMfg:false, tags:["不限製造業","不需進出口實績","多元計畫類型","主題式研發"], note:"含機器人零組件、無人機、關鍵礦物、IC設計等主題" },
+  { name:"製造部門淨零轉型推動計畫", agency:"產業發展署", amount:"依個案核定", type:"製造業轉型", desc:"推動製造業淨零碳排轉型，協助企業導入碳管理機制、能源管理系統、低碳製程技術。", target:"製造業", status:"✅ 執行中", requireExport:false, requireMfg:true, tags:["限製造業","不需進出口實績","淨零碳排","能源管理"], note:"涵蓋電子資訊業、印刷電路板、自行車等產業" },
+  { name:"納管及特定工廠研發轉型個案補助", agency:"產業發展署", amount:"每案最高 300 萬元", type:"製造業轉型", desc:"協助納管工廠、特登工廠及工廠改善計畫階段之業者進行研發轉型。", target:"納管/特定工廠", status:"✅ 受理中", requireExport:false, requireMfg:true, tags:["限製造業","不需進出口實績","納管工廠適用","補助比率50%"], note:"限納管工廠、特定工廠登記、工廠改善計畫階段之業者" },
+  { name:"中小型製造業低碳及智慧化升級轉型補助（以大帶小）", agency:"中小及新創企業署", amount:"低碳最高 3,000 萬；智慧化最高 2,000 萬", type:"製造業轉型", desc:"以中心廠帶動供應鏈業者，加速導入低碳化、智慧化相關技術、設備及管理機制。", target:"僱用 10 人以上製造業", status:"✅ 受理中", requireExport:false, requireMfg:true, tags:["限製造業","不需進出口實績","需10人以上","以大帶小模式"], note:"經常僱用員工數 10 人以上、依法辦理工廠登記之中小型製造業" },
+  { name:"30 人以下製造業數位轉型培力補助", agency:"中小及新創企業署", amount:"每家最高 10 萬元", type:"製造業轉型", desc:"針對 30 人以下中小型製造業提供數位轉型協助方案，含 AI 課程補助、數位工具導入等。", target:"30 人以下製造業", status:"✅ 受理中", requireExport:false, requireMfg:true, tags:["限製造業","不需進出口實績","30人以下","簡便程序"], note:"經常僱用員工數 30 人以下之中小型製造業" },
+  { name:"國際主題聯盟輔導", agency:"中小及新創企業署", amount:"每聯盟最高 150 萬元", type:"海外拓銷", desc:"鼓勵中小企業籌組「主題式聯盟」，整合資源共同拓展海外市場，以「以大帶小」方式拓銷。", target:"10 家以上中小企業聯盟", status:"⏳ 首梯已截止", requireExport:false, requireMfg:false, tags:["不限製造業","不需進出口實績","聯盟申請","東協紐澳優先"], note:"至少 10 家中小企業共同籌組，需推派具海外拓展實績之領導企業" },
+  { name:"小型企業創新研發計畫（SBIR）", agency:"中小及新創企業署", amount:"Phase 1 最高 150 萬；Phase 2 最高 1,200 萬", type:"製造業轉型", desc:"鼓勵中小企業進行創新研發，提升技術能力與產品競爭力。", target:"中小企業", status:"✅ 常態受理", requireExport:false, requireMfg:false, tags:["不限製造業","不需進出口實績","隨到隨審","聯合型2500萬"], note:"符合中小企業認定標準即可申請" },
+  { name:"推動中小企業創新經濟開拓市場計畫", agency:"中小及新創企業署", amount:"依個案核定", type:"海外拓銷", desc:"協助中小企業透過創新經營模式開拓國內外市場，提升品牌能見度與國際競爭力。", target:"中小企業", status:"✅ 執行中", requireExport:false, requireMfg:false, tags:["不限製造業","不需進出口實績","品牌行銷","通路開發"], note:"包含市場拓展輔導、品牌行銷、通路開發、數位行銷等" },
+  { name:"服務業創新研發計畫（SIIR）", agency:"商業發展署", amount:"個別最高 150 萬；國際化最高 1,000 萬", type:"製造業轉型", desc:"鼓勵服務業及製造服務化企業進行創新研發，推動智慧化與低碳化。", target:"服務業/製造服務化", status:"✅ 常態受理", requireExport:false, requireMfg:false, tags:["不限製造業","不需進出口實績","製造服務化適用","數位應用"], note:"適用於服務業及製造業轉型為服務導向之企業" },
+  { name:"智慧商業減碳補助計畫", agency:"商業發展署", amount:"單家 30 萬；聯合最高 150 萬", type:"製造業轉型", desc:"協助商業服務業導入智慧化與減碳方案，推動數位節能轉型。", target:"商業服務業", status:"✅ 受理中", requireExport:false, requireMfg:false, tags:["不限製造業","不需進出口實績","智慧化","減碳"], note:"補助標的含 CRM 系統、IoT 應用、派車路線優化等" }
+];
+
+function getFinderSelections() {
+  const e = document.querySelector('input[name="f-export"]:checked');
+  const m = document.querySelector('input[name="f-mfg"]:checked');
+  const g = document.querySelector('input[name="f-goal"]:checked');
+  return {
+    hasExport: e ? e.value === 'yes' : null,
+    isMfg: m ? m.value === 'yes' : null,
+    goal: g ? g.value : null
+  };
+}
+
+function matchProgram(p, sel) {
+  if (p.requireExport && !sel.hasExport) return false;
+  if (p.requireMfg && !sel.isMfg) return false;
+  if (sel.goal !== 'both') {
+    if (sel.goal === 'export' && p.type !== '海外拓銷') return false;
+    if (sel.goal === 'transform' && p.type !== '製造業轉型') return false;
+  }
+  return true;
+}
+
+function renderFinderCards() {
+  const sel = getFinderSelections();
+  const list = document.getElementById('finderCardList');
+  const countEl = document.getElementById('finderResultCount');
+  const noResult = document.getElementById('finderNoResult');
+
+  if (sel.hasExport === null || sel.isMfg === null || sel.goal === null) {
+    list.innerHTML = '';
+    countEl.style.display = 'none';
+    noResult.style.display = 'block';
+    return;
+  }
+
+  noResult.style.display = 'none';
+  countEl.style.display = 'block';
+
+  const matched = programs.filter(p => matchProgram(p, sel));
+  document.getElementById('finderMatchNum').textContent = matched.length;
+
+  if (matched.length === 0) {
+    list.innerHTML = '<div class="finder-no-result" style="display:block;"><div class="emoji">😅</div><p>目前條件下沒有完全符合的補助方案，建議調整篩選條件或洽詢各主管機關。</p></div>';
+    return;
+  }
+
+  const typeClass = t => t === '海外拓銷' ? 'finder-badge-type-export' : 'finder-badge-type-transform';
+
+  list.innerHTML = matched.map(p => {
+    const tagHtml = p.tags.map(t => {
+      let cls = 'finder-tag';
+      if (t.includes('不需進出口') || t.includes('不限製造業')) cls += ' match';
+      if (sel.hasExport && t.includes('需進出口實績')) cls += ' match';
+      if (sel.isMfg && t.includes('限製造業')) cls += ' match';
+      return '<span class="' + cls + '">' + t + '</span>';
+    }).join('');
+
+    return '<div class="finder-card">' +
+      '<div class="finder-card-head">' +
+        '<h3>' + p.name + '</h3>' +
+        '<div class="finder-badges">' +
+          '<span class="finder-badge finder-badge-agency">' + p.agency + '</span>' +
+          '<span class="finder-badge ' + typeClass(p.type) + '">' + p.type + '</span>' +
+          '<span class="finder-badge finder-badge-amount">' + p.amount + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="finder-card-body">' +
+        '<div class="finder-desc">' + p.desc + '</div>' +
+        '<div class="finder-detail-row"><span class="finder-detail-label">適用對象</span><span>' + p.target + '</span></div>' +
+        '<div class="finder-detail-row"><span class="finder-detail-label">申請狀態</span><span>' + p.status + '</span></div>' +
+        '<div class="finder-detail-row"><span class="finder-detail-label">備註</span><span>' + p.note + '</span></div>' +
+      '</div>' +
+      '<div class="finder-tag-row">' + tagHtml + '</div>' +
+    '</div>';
+  }).join('');
+}
+
+document.querySelectorAll('input[name="f-export"], input[name="f-mfg"], input[name="f-goal"]').forEach(r => {
+  r.addEventListener('change', renderFinderCards);
+});
+</script>
+
+</body>
+</html>
